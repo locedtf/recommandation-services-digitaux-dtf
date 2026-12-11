@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quelle offre digitale pour votre flotte ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef1f3;--surface:#fff;--ink:#101a20;--muted:#44525b;--line:#c3ccd2;--accent:#00677f;--accent-ink:#fff;--soft:#d9eef3;--focus:#b35c00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1519;--surface:#172229;--ink:#eef3f5;--muted:#aab8c0;--line:#33444d;--accent:#5cd0ea;--accent-ink:#06222b;--soft:#173a45;--focus:#ffb35c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Sora,"Segoe UI",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:8px;gap:12px}
+.logo{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.logo img{width:200px;max-width:55vw;height:auto;display:block;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.logo img{mix-blend-mode:screen}}
+.logo .fb{font:800 1.1rem Sora,sans-serif;letter-spacing:.12em}
+.logo small{color:var(--muted);font-size:.85rem}
+.tools button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.road{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.road .lane{flex:1;height:10px;border-radius:5px;background:var(--ink);position:relative;overflow:hidden}
+.road .lane::before{content:"";position:absolute;inset:4px 0;background:repeating-linear-gradient(90deg,var(--bg) 0 14px,transparent 14px 26px);opacity:.55}
+.road .lane i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .5s}
+.road .lane i::after{content:"";position:absolute;inset:4px 0;background:repeating-linear-gradient(90deg,var(--accent-ink) 0 14px,transparent 14px 26px)}
+.count{font-weight:700;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 22px;margin:14px 0 28px}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:700}
+.lead{color:var(--muted);margin:14px 0 24px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:6px}
+.hint{color:var(--muted);font-size:1rem;margin:0 0 18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:60px;cursor:pointer;background:var(--surface);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt input{width:24px;height:24px;accent-color:var(--accent);flex:none;margin:0}
+.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.opt .e{font-size:1.5rem;flex:none}
+.row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{font:700 1.05rem Sora,sans-serif;border-radius:12px;padding:.9rem 1.5rem;min-height:52px;cursor:pointer;border:2px solid var(--accent);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:#b3261e;font-size:1rem;margin:12px 0 0;min-height:1.4em}
+@media (prefers-color-scheme:dark){.err{color:#ff8f86}}
+.f{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:600px){.f{grid-template-columns:1fr 1fr}.f .w{grid-column:1/-1}}
+label.t{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;padding:.8rem .9rem;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+input[aria-invalid=true]{border-color:#b3261e}
+.cons{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:var(--muted)}
+.cons input{width:24px;height:24px;accent-color:var(--accent);flex:none;margin-top:2px}
+.res-name{font-size:clamp(2rem,7vw,3.2rem);font-weight:800;color:var(--accent);margin:8px 0 4px}
+.fam{margin:0;color:var(--muted);font-weight:700;font-size:1rem}
+.match{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:.3rem .9rem;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;padding:0;list-style:none}
+.chips li{border:2px solid var(--accent);border-radius:999px;padding:.25rem .9rem;font-weight:700;font-size:1rem}
+.ben{padding:0;list-style:none;display:grid;gap:12px;margin:18px 0 0}
+.ben li{display:flex;gap:12px}
+.ben li::before{content:"✓";font-weight:800;color:var(--accent);flex:none}
+.price{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border:2px solid var(--accent);border-radius:14px;padding:12px 16px;margin:22px 0 0}
+.price span{color:var(--muted);font-weight:700;font-size:.95rem}
+.price strong{font:700 1.15rem Sora,sans-serif}
+.second{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+.second h3{font-size:1.1rem;margin-bottom:10px}
+.second ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.second li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.second li b{display:block}
+.second li small{color:var(--muted);font-size:.95rem}
+.tl{--accent:#1a7f37;--soft:#dff3e4;margin-top:28px;border:2px solid var(--accent);background:var(--soft);border-radius:16px;padding:18px}
+@media (prefers-color-scheme:dark){.tl{--accent:#5fd47f;--soft:#14361f}}
+.tl h3{font-size:1.15rem;color:var(--accent)}
+.tl p{margin:8px 0 0}
+.tl ul{margin:10px 0 0;padding-left:1.2rem}
+.tl .free{display:inline-block;margin-top:10px;font-weight:700;border:2px solid var(--accent);border-radius:999px;padding:.15rem .8rem;font-size:.95rem}
+#app[data-sv="f"]{--accent:#c4122f;--accent-ink:#fff;--soft:#fbe0e4}
+#app[data-sv="u"]{--accent:#6b2fb3;--accent-ink:#fff;--soft:#ece3f8}
+#app[data-sv="v"]{--accent:#b85400;--accent-ink:#fff;--soft:#fbe9d6}
+@media (prefers-color-scheme:dark){
+#app[data-sv="f"]{--accent:#ff7a8a;--accent-ink:#330510;--soft:#40141c}
+#app[data-sv="u"]{--accent:#c3a1ff;--accent-ink:#1d0b38;--soft:#2a1b45}
+#app[data-sv="v"]{--accent:#ffa24d;--accent-ink:#2b1400;--soft:#3d2410}}
+#app[data-sv] .tl{--accent:#1a7f37;--soft:#dff3e4}
+@media (prefers-color-scheme:dark){#app[data-sv] .tl{--accent:#5fd47f;--soft:#14361f}}
+footer{padding-bottom:40px;color:var(--muted);font-size:.9rem}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Aller au contenu</a>
+<header>
+  <a class="logo" href="#" aria-label="Daimler Truck">
+    <!-- LOGO : placez les fichiers officiels (Daimler Truck Design Navigator) à côté de ce fichier :
+         daimler-truck-logo.svg (version noire, fond clair) et daimler-truck-logo-blanc.svg (version blanche, fond sombre).
+         Le fond du logo se fond dans celui de la page grâce à mix-blend-mode. -->
+    <picture>
+      <source media="(prefers-color-scheme:dark)" srcset="daimler-truck-logo-blanc.svg">
+      <img src="daimler-truck-logo.svg" alt="Daimler Truck" width="200" onerror="this.parentNode.hidden=true;document.getElementById('fb').hidden=false">
+    </picture>
+    <span class="fb" id="fb" hidden>DAIMLER TRUCK</span>
+    <small>Services digitaux Mercedes-Benz Trucks</small>
+  </a>
+  <div class="tools"><button type="button" id="big" aria-pressed="false">Agrandir le texte</button></div>
+</header>
+<main>
+  <div class="road" id="road" hidden aria-hidden="true"><div class="lane"><i id="bar" style="width:0"></i></div><span class="count" id="count"></span></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+  <div class="card" id="app" tabindex="-1"></div>
+</main>
+<footer>Ce questionnaire vous oriente vers une première recommandation. Un conseiller peut ensuite vous accompagner.</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script>
+/* >>> Remplacez VOTRE_ID_FORMSPREE par l’identifiant de votre formulaire Formspree <<< */
+const FORMSPREE_URL="https://formspree.io/f/VOTRE_ID_FORMSPREE";
+/* >>> PRIX HT : renseignez chaque tarif en texte libre, ex. "12 € HT / véhicule / mois". Laissé à null : le site renvoie vers My TruckPoint. <<< */
+const PRIX={core:null,ana:null,comp:null,chg:null,upt:null,vd:null};
+const ORDER=["core","upt","ana","comp","vd","chg"];
+const SV={
+ core:{n:"Fleetboard Core",fam:"f",fl:"Fleetboard · pack de base",tag:"La base pour voir et suivre toute votre flotte",kw:["Suivi des véhicules","Carnet de bord","Entretiens et rapports"],
+  ben:["Localisez vos véhicules et suivez leur activité depuis le portail Fleetboard.","Gardez une vue centralisée des véhicules, des opérations et des prochains rendez-vous d’entretien.","Fourni de série sur la plupart des véhicules neufs produits à partir de janvier 2027."]},
+ ana:{n:"Fleetboard Analytics",fam:"f",fl:"Fleetboard · pack Premium",tag:"Des analyses pour améliorer performance et efficacité",kw:["Analyse de performance","Score conducteur","Efficacité"],
+  ben:["Repérez les leviers pour améliorer la performance et l’efficacité de votre flotte.","Comparez vos conducteurs grâce à un score de conduite, y compris sur les camions électriques.","Appuyez vos décisions sur des données plutôt que sur l’intuition."]},
+ comp:{n:"Fleetboard Compliance",fam:"f",fl:"Fleetboard · pack Premium",tag:"La réglementation sociale sans la paperasse",kw:["Temps de conduite et de repos","Chronotachygraphe","Archivage légal"],
+  ben:["Suivez temps de conduite, de travail et de repos clairement, en un coup d’œil.","Téléchargement et archivage automatisés des données de carte conducteur et d’unité véhicule.","Moins d’administratif, moins de risques lors des contrôles."]},
+ chg:{n:"Fleetboard Charge",fam:"f",fl:"Fleetboard · pack Premium",tag:"La recharge de vos camions électriques sous contrôle",kw:["Gestion de la recharge","eTruck","Flotte mixte"],
+  ben:["Pilotez la recharge de vos camions électriques depuis le portail Fleetboard.","Exploitez une flotte mixte diesel et électrique de façon plus transparente et prévisible.","Fourni d’usine avec les véhicules électriques à batterie."]},
+ upt:{n:"Mercedes-Benz Trucks Uptime",fam:"u",fl:"Diagnostic et réparation proactifs",tag:"Zéro surprise à l’atelier",kw:["Diagnostic proactif","Moins d’immobilisations","Actions recommandées"],
+  ben:["En cas d’état critique, vous êtes prévenu automatiquement avec des recommandations d’action concrètes.","Réservable seul, sans contrat de service, depuis le My TruckPoint Store (nouveaux clients).","Disponible directement dans le portail Fleetboard."]},
+ vd:{n:"Mercedes-Benz Trucks Vehicle Data",fam:"v",fl:"Données véhicule dans le cloud",tag:"Vos données véhicule, branchées sur vos outils",kw:["Données cloud","Intégration","4 packs de données"],
+  ben:["Intégrez les données de vos véhicules à vos propres systèmes, sans matériel supplémentaire.","Choisissez parmi 4 packs préconfigurés, par exemple Status, Battery ou Time.","Partagez-les avec des prestataires tiers pour bâtir une solution de flotte globale."]}
+};
+const Q=[
+ {q:"Combien de véhicules compte votre flotte ?",m:0,o:[["🚚","1 à 5 véhicules",{core:1}],["🚛","6 à 20 véhicules",{core:1,comp:1}],["🏭","21 à 100 véhicules",{ana:2,comp:1,core:1}],["🌍","Plus de 100 véhicules",{ana:2,vd:2,comp:1}]]},
+ {q:"Quelle est votre fonction ?",m:0,o:[["🧭","Dirigeant ou gérant",{core:1,ana:1}],["📋","Responsable d’exploitation ou de flotte",{core:1,comp:2}],["🔧","Responsable maintenance ou atelier",{upt:3}],["💻","Informatique ou données",{vd:3}]]},
+ {q:"Quelle motorisation ont vos camions ?",m:0,o:[["⛽","Diesel uniquement",{},["chg"]],["🔋","Électriques à batterie",{chg:7,core:1}],["🔀","Un mélange des deux",{chg:4,ana:1}]]},
+ {q:"Utilisez-vous déjà un outil de suivi de flotte ?",m:0,o:[["🆕","Non, aucun outil",{core:2}],["📟","Oui, Fleetboard",{ana:1,comp:1,upt:1}],["🧰","Oui, une autre télématique",{vd:2,core:1}],["🤷","Je ne sais pas",{core:1}]]},
+ {q:"Quelles sont vos priorités ?",h:"Plusieurs réponses possibles.",m:1,o:[["⏱️","Réduire les pannes et les immobilisations",{upt:3}],["⛽","Baisser la consommation de carburant",{ana:3}],["📍","Voir mes véhicules en temps réel",{core:3}],["🔌","Relier mes données à mes outils",{vd:3}],["⚖️","Respecter la réglementation sociale",{comp:3}],["⚡","Gérer la recharge de mes camions électriques",{chg:3}]]},
+ {q:"Quel problème vous coûte le plus aujourd’hui ?",m:0,o:[["🛠️","Les pannes imprévues",{upt:3}],["❓","Ne pas savoir où sont mes camions",{core:3}],["💶","Des coûts difficiles à maîtriser",{ana:3}],["🗂️","Des données dispersées et inexploitées",{vd:3}],["📑","Le temps passé sur les contrôles et temps de travail",{comp:3}]]},
+ {q:"Comment gérez-vous l’entretien de vos camions ?",m:0,o:[["🚨","En réaction, quand une panne survient",{upt:3}],["📅","Au calendrier, sans visibilité sur l’état réel",{upt:2}],["🤝","Via un contrat de service avec mon atelier",{upt:1}],["✅","Avec un suivi déjà bien organisé",{ana:1}]]},
+ {q:"Quels sujets liés aux conducteurs vous concernent ?",h:"Plusieurs réponses possibles.",m:1,n:3,o:[["🕒","Temps de conduite et de repos",{comp:3}],["💳","Carte conducteur et chronotachygraphe",{comp:3}],["🏅","Style de conduite et score conducteur",{ana:3}],["🚫","Aucun de ces sujets",{}]]},
+ {q:"Où circulent vos véhicules le plus souvent ?",m:0,o:[["🛣️","Longue distance ou international",{comp:2,ana:1}],["🗺️","Régional, en tournées",{core:1,upt:1}],["🏙️","Urbain ou distribution",{core:1,chg:1}],["🏗️","Chantier ou usage spécialisé",{upt:2,vd:1}]]},
+ {q:"Comment travaillez-vous au quotidien ?",h:"Plusieurs réponses possibles.",m:1,o:[["📱","Surtout sur smartphone",{core:2}],["🖥️","Sur ordinateur, avec des tableaux de bord",{ana:2}],["⚙️","Avec un logiciel de gestion (TMS, ERP…)",{vd:2}],["🏪","En lien étroit avec mon atelier",{upt:2}]]},
+ {q:"Quelle phrase vous ressemble le plus ?",m:0,o:[["🔮","« J’aime anticiper pour ne rien subir. »",{upt:3}],["👀","« J’ai besoin de tout voir en direct. »",{core:3}],["📊","« Je décide avec des chiffres. »",{ana:3}],["🧩","« J’aime connecter mes outils entre eux. »",{vd:3}],["🛡️","« Je veux être en règle sans effort. »",{comp:3}]]},
+ {q:"Quel serait un succès dans 6 mois ?",h:"Plusieurs réponses possibles.",m:1,o:[["✅","Aucune immobilisation évitable",{upt:3}],["📞","Des clients informés sans que je les appelle",{core:3}],["📉","Une consommation en baisse",{ana:3}],["🔗","Mes données intégrées à mon système",{vd:3}],["🧾","Zéro souci lors des contrôles",{comp:3}],["🔌","Une recharge bien organisée",{chg:3}]]}
+];
+const app=document.getElementById("app"),road=document.getElementById("road"),bar=document.getElementById("bar"),count=document.getElementById("count"),live=document.getElementById("live");
+let step=-1,ans=Q.map(()=>[]),lead={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const px=k=>PRIX[k]?esc(PRIX[k]):"à consulter sur My TruckPoint";
+function prog(){const n=Q.length+1,c=Math.min(step+1,n);road.hidden=step<0||step>Q.length;bar.style.width=(c/n*100)+"%";count.textContent=step<Q.length?"Question "+(step+1)+" sur "+Q.length:"Dernière étape"}
+function show(html,msg){delete app.dataset.sv;app.innerHTML=html;prog();live.textContent=msg||"";app.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function intro(){step=-1;show(`<h1>Quelle offre digitale convient à votre flotte ?</h1><p class="lead">12 questions rapides, environ 3 minutes. Il n’y a pas de mauvaise réponse : répondez à l’instinct.</p><div class="row"><button class="btn p" id="go">Commencer le questionnaire</button></div>`,"Bienvenue");document.getElementById("go").onclick=()=>{step=0;question()}}
+function question(){const q=Q[step],t=q.m?"checkbox":"radio";
+ show(`<form id="qf" novalidate><fieldset><legend><h2>${q.q}</h2></legend><p class="hint">${q.h||"Une seule réponse."}</p><div class="opts">${q.o.map((o,i)=>`<label class="opt"><input type="${t}" name="a" value="${i}" ${ans[step].includes(i)?"checked":""}><span class="e" aria-hidden="true">${o[0]}</span><span>${o[1]}</span></label>`).join("")}</div></fieldset><p class="err" id="err" role="alert"></p><div class="row">${step>0?'<button type="button" class="btn s" id="back">Retour</button>':""}<button class="btn p" type="submit">${step==Q.length-1?"Continuer":"Question suivante"}</button></div></form>`,"Question "+(step+1)+" sur "+Q.length+" : "+q.q);
+ if(q.n!=null)app.querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{if(!i.checked)return;app.querySelectorAll("input").forEach(x=>{if(x!==i&&((+i.value==q.n)||(+x.value==q.n)))x.checked=false})}));
+ document.getElementById("qf").onsubmit=e=>{e.preventDefault();const v=[...app.querySelectorAll("input:checked")].map(x=>+x.value);if(!v.length){document.getElementById("err").textContent="Choisissez au moins une réponse pour continuer.";return}ans[step]=v;step++;step<Q.length?question():form()};
+ const b=document.getElementById("back");if(b)b.onclick=()=>{ans[step]=[...app.querySelectorAll("input:checked")].map(x=>+x.value);step--;question()}}
+function form(){const f=(id,l,ty,ac,w,req=1)=>`<div class="${w?"w":""}"><label class="t" for="${id}">${l}${req?"":" (facultatif)"}</label><input id="${id}" type="${ty}" autocomplete="${ac}" value="${esc(lead[id]||"")}" ${req?"required":""}></div>`;
+ show(`<h2>Votre résultat est prêt !</h2><p class="lead">Dites-nous qui vous êtes pour le découvrir. Un conseiller pourra ensuite vous recontacter si vous le souhaitez.</p><form id="lf" novalidate><div class="f">${f("fn","Prénom","text","given-name")}${f("ln","Nom","text","family-name")}${f("em","Adresse e-mail professionnelle","email","email",1)}${f("co","Entreprise","text","organization")}${f("ph","Téléphone","tel","tel",0,0)}</div><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Ne pas remplir<input type="text" id="gt" tabindex="-1" autocomplete="off"></label></div><div class="cons" style="margin-top:20px"><input type="checkbox" id="ok" ${lead.ok?"checked":""}><label for="ok">J’accepte que mes coordonnées soient utilisées pour être recontacté au sujet des services digitaux Mercedes-Benz Trucks.</label></div><p class="err" id="err" role="alert"></p><div class="row"><button type="button" class="btn s" id="back">Retour</button><button class="btn p" type="submit">Découvrir mon résultat</button></div></form>`,"Formulaire de contact");
+ document.getElementById("back").onclick=()=>{step=Q.length-1;question()};
+ document.getElementById("lf").onsubmit=e=>{e.preventDefault();let bad=[];["fn","ln","em","co"].forEach(id=>{const el=document.getElementById(id);lead[id]=el.value.trim();const ok=lead[id]&&(id!="em"||/^\S+@\S+\.\S+$/.test(lead[id]));el.setAttribute("aria-invalid",ok?"false":"true");if(!ok)bad.push(el)});lead.ph=document.getElementById("ph").value.trim();lead.ok=document.getElementById("ok").checked;
+  const er=document.getElementById("err");if(bad.length){er.textContent="Vérifiez les champs signalés : prénom, nom, e-mail valide et entreprise sont requis.";bad[0].focus();return}
+  if(!lead.ok){er.textContent="Cochez la case d’accord pour afficher votre résultat.";return}
+  if(document.getElementById("gt").value)return;const btn=e.submitter||app.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Envoi en cours…";send().finally(()=>{step=Q.length+1;result()})}}
+function compute(){const sc={core:0,ana:0,comp:0,chg:0,upt:0,vd:0},ex=new Set();
+ ans.forEach((a,i)=>a.forEach(j=>{const o=Q[i].o[j];for(const k in o[2])sc[k]+=o[2][k];(o[3]||[]).forEach(x=>ex.add(x))}));
+ const r=Object.entries(sc).filter(e=>!ex.has(e[0])).sort((a,b)=>b[1]-a[1]||ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
+ const t=r[0][1]||1,s2=r[1]?r[1][1]:0;
+ return{sc,r,top:r[0][0],pct:Math.round(70+28*(t-s2)/t),sec:r.slice(1,3).filter(e=>e[1]>=t*.6&&e[1]>0).map(e=>e[0])}}
+async function send(){const c=compute();if(FORMSPREE_URL.includes("VOTRE_ID"))return;
+ try{await fetch(FORMSPREE_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({prenom:lead.fn,nom:lead.ln,email:lead.em,entreprise:lead.co,telephone:lead.ph||"",consentement:"oui",offre_recommandee:SV[c.top].n,offres_secondaires:c.sec.map(k=>SV[k].n).join(" ; "),compatibilite:c.pct+" %",scores:JSON.stringify(c.sc),reponses:ans.map((a,i)=>(i+1)+". "+Q[i].q+" → "+a.map(j=>Q[i].o[j][1]).join(" / ")).join("\n")})})}catch(e){console.warn("Formspree",e)}}
+function result(){const c=compute(),s=SV[c.top],L="https://mytruckpoint.mercedes-benz-trucks.com/";
+ show(`<p class="match">Compatibilité ${c.pct} %</p><p class="lead" style="margin:14px 0 0">Bravo ${esc(lead.fn)}, votre offre idéale :</p><h1 class="res-name">${s.n}</h1><p class="fam">${s.fl}</p><p style="font-size:1.2rem;font-weight:700;margin:10px 0 0">${s.tag}</p><ul class="chips" aria-label="Mots-clés">${s.kw.map(k=>`<li>${k}</li>`).join("")}</ul><ul class="ben">${s.ben.map(b=>`<li>${b}</li>`).join("")}</ul><p class="price"><span>Prix HT</span><strong>${px(c.top)}</strong></p><div class="row"><a class="btn p" href="${L}" target="_blank" rel="noopener noreferrer">Découvrir et souscrire<span class="sr"> (s’ouvre dans un nouvel onglet)</span></a><button class="btn s" id="again">Refaire le test</button></div>
+ ${c.sec.length?`<div class="second"><h3>Également adapté à votre flotte</h3><ul>${c.sec.map(k=>`<li><b>${SV[k].n}</b><small>${SV[k].tag} · Prix HT : ${px(k)}</small></li>`).join("")}</ul></div>`:""}
+ <section class="tl" aria-labelledby="tlh"><h3 id="tlh">TruckLive Core est déjà inclus, sans surcoût</h3><p>Votre accès simple et gratuit à l’univers des services numériques Mercedes-Benz Trucks.</p><ul><li>Gestion efficace de la maintenance</li><li>Guidage d’itinéraire dynamique</li><li>Mises à jour Over-the-Air</li></ul><span class="free">0 € HT · gratuit</span></section>`,"Résultat : "+s.n);
+ app.dataset.sv=s.fam;document.getElementById("again").onclick=()=>{ans=Q.map(()=>[]);intro()};
+ confetti(s.fam)}
+function confetti(k){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=document.getElementById("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const base={f:["#c4122f","#ff7a8a"],u:["#6b2fb3","#c3a1ff"],v:["#b85400","#ffa24d"]}[k]||["#00677f"];const col=[...base,"#c0c7cc","#f2b705","#ffffff"];
+ const p=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*7,h:10+Math.random()*8,v:2+Math.random()*4,a:Math.random()*6,s:(Math.random()-.5)*.3,d:(Math.random()-.5)*3,c:col[Math.random()*col.length|0]}));let f=0;
+ (function t(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.x+=q.d;q.a+=q.s;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()});if(++f<240)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+document.getElementById("big").onclick=function(){const on=document.documentElement.style.fontSize!=="125%";document.documentElement.style.fontSize=on?"125%":"";this.setAttribute("aria-pressed",on);this.textContent=on?"Réduire le texte":"Agrandir le texte"};
+intro();
+</script>
+</body>
+</html>
